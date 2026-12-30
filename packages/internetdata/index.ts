@@ -49,7 +49,7 @@ const internetdataTools = (account: Account, signal: AbortSignal) => {
     lookupIp: query(
       {
         description:
-          "Look up an IPv4 or IPv6 address: country and location, time zone, ASN and network, company, hosting, VPN, proxy (residential included), Tor and relay flags, anycast, carrier, abuse contact and reverse DNS. Fields beyond the free plan's come back empty on a free key. Omit ip to look up the caller's own address.",
+          "Look up an IPv4 or IPv6 address: country and location, time zone, ASN and network, company, hosting, VPN, proxy (residential included), Tor and relay flags, anycast, carrier, abuse contact and reverse DNS. Fields beyond the free plan's come back empty on a free key. Omit ip to look up the address Executor calls from, which on Executor Cloud is a server's, not the person's.",
         input: object({ ip: string().optional() }),
       },
       async ({ fetch }, { ip }) => get(fetch, ip === undefined ? "/myip" : `/${encodeURIComponent(ip)}`),
